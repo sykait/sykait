@@ -2,7 +2,7 @@ name: Live panels
 
 on:
   schedule:
-    - cron: "23 */8 * * *"   # three times a day
+    - cron: "23 * * * *"     # every hour
   workflow_dispatch:
   push:
     branches: [main]

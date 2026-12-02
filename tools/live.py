@@ -298,7 +298,7 @@ def bot_stats():
         _, body = http(STATUS_URL + "/api/stats", headers={"Accept": "application/json"}, timeout=15)
         j = json.loads(body)
         data = {"guilds": int(j.get("guilds") or 0), "users": int(j.get("users") or 0),
-                "uptimeMs": int(j.get("uptimeMs") or 0), "live": True}
+                "commands": int(j.get("commands") or 0), "live": True}
         os.makedirs(DATA, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump({k: v for k, v in data.items() if k != "live"}, f)
@@ -310,10 +310,13 @@ def bot_stats():
         return None
 
 
-def fmt_uptime(ms):
-    m = ms // 60000
-    d, h, mm = m // 1440, (m % 1440) // 60, m % 60
-    return f"{d}D {h}H" if d else f"{h}H {mm}M"
+LAUNCH = dt.date(2026, 7, 14)              # Re:Kaixen went live
+TR = dt.timezone(dt.timedelta(hours=3))    # Turkey time (no DST), so the day ticks over at local midnight
+
+
+def days_since_launch():
+    """Launch day counts as day 1."""
+    return (dt.datetime.now(TR).date() - LAUNCH).days + 1
 
 
 def status_panel(hist, bot):
@@ -338,7 +341,7 @@ def status_panel(hist, bot):
     b.append(f'<g transform="translate(34 398) rotate(-3)"><g class="pop" style="animation-delay:.9s">'
              f'<polygon points="-6,-20 {fmt(lw + 40)},-22 {fmt(lw + 37)},8 -9,9" fill="{BLACK}" stroke="#fff" stroke-width="2"/>'
              f'<circle cx="10" cy="-6" r="6" fill="{RED}" class="blinkL"/><path d="{ld}" transform="translate(24 0)" fill="#fff"/></g></g>')
-    # header: name, url, online stamp, response
+    # header: name, url, online stamp
     nd, nw = text_d("archivo", "Re:Kaixen", 36, 360, 74)
     ud, uw = text_d("mono", "re.kaixen.online", 15, 362, 100)
     b.append(f'<g class="slideL" style="animation-delay:.2s"><path d="{nd}" fill="#fff"/><path d="{ud}" fill="#fff" opacity=".6"/></g>')
@@ -364,8 +367,8 @@ def status_panel(hist, bot):
     # stat tiles
     tiles = [("SERVERS", "サーバー", bot["guilds"] if bot else None),
              ("USERS", "ユーザー", bot["users"] if bot else None),
-             ("BOT UPTIME", "稼働時間", fmt_uptime(bot["uptimeMs"]) if bot else None),
-             ("RESPONSE", "応答", f"{last['ms']}MS" if up else "—")]
+             ("SINCE LAUNCH", "運用開始から", days_since_launch()),
+             ("COMMANDS", "コマンド", (bot.get("commands") or None) if bot else None)]
     # Tiles only ever translate (no rotate/scale animation), so the moving shine and the rolling
     # digits inside them can't shift a transform origin and make the tiles jump around.
     tw_, th_ = 128, 112
