@@ -430,7 +430,7 @@ def status_panel(hist, bot):
 
 # Featured projects have their own hand-made cards; the profile repo is not a project.
 # Only public, non-fork, non-archived repos ever reach this list.
-SKIP_REPOS = {"sykait", "syhost", "re.kaixen", "sykait-ai"}
+SKIP_REPOS = {"sykait", "syhost", "re.kaixen", "sykait-ai", "kaitisclauding"}
 
 
 def public_projects(repos):

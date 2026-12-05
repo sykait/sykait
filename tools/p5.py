@@ -35,7 +35,7 @@ FONTS = {
     "jp": "ofl/zenkakugothicnew/ZenKakuGothicNew-Bold.ttf",
     "jpd": "ofl/delagothicone/DelaGothicOne-Regular.ttf",
     # SyHost's own terminal font (OFL), from the SyHost repo
-    "cascadia": "https://raw.githubusercontent.com/sykait/SyHost/main/fonts/CascadiaMono-Bold.ttf",
+    "cascadia": "https://raw.githubusercontent.com/sykait/SyHost/main/legacy/fonts/CascadiaMono-Bold.ttf",
 }
 RANSOM_FONTS = ["dmserif", "abril", "archivo", "anton", "bowlby", "alfaslab", "ultra", "bungee"]
 
