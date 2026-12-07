@@ -17,9 +17,9 @@
 
 <img src="assets/h03.svg" width="100%" alt="03 Projects"/>
 
-<a href="https://re.kaixen.online"><img src="assets/card-rekaixen.svg" width="49%" alt="Re:Kaixen project card"/></a> <a href="https://github.com/sykait/SyHost"><img src="assets/card-syhost.svg" width="49%" alt="SyHost project card"/></a>
+<a href="https://re.kaixen.online"><img src="assets/card-rekaixen.svg" width="100%" alt="Re:Kaixen, main quest: a Discord bot with a web dashboard. Rule your server in style. Moderation, leveling, tickets, giveaways, gacha and an AI assistant"/></a>
 
-<a href="https://github.com/sykait/kaitisclauding"><img src="assets/card-kait.svg" width="100%" alt="kait: two Claude subscriptions in one Claude Code session, switches accounts by itself. Install: /plugin marketplace add sykait/kaitisclauding"/></a>
+<a href="https://github.com/sykait/SyHost"><img src="assets/card-syhost.svg" width="49%" alt="SyHost project card"/></a> <a href="https://github.com/sykait/kaitisclauding"><img src="assets/card-kait.svg" width="49%" alt="kait: two Claude subscriptions in one Claude Code session, switches accounts by itself. Install: /plugin marketplace add sykait/kaitisclauding"/></a>
 
 <a href="https://github.com/sykait?tab=repositories"><img src="assets/live-projects.svg" width="100%" alt="More projects, updated automatically from GitHub"/></a>
 
