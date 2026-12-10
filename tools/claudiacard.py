@@ -1,9 +1,9 @@
-"""kait card: a Claude Code window in kait's own black-red theme (palette.ts / themes/kait.json), in Overdrive."""
+"""Claudia card: a Claude Code window in Claudia's black-red theme (palette.ts / themes/claudia.json), in Overdrive."""
 import random
 
 from common import *  # noqa: F401,F403
 
-# kait's palette, straight from the plugin
+# Claudia's palette, straight from the plugin
 KT = {"bg": "#0b0505", "bar": "#1c0c0c", "red": "#e0262b", "hot": "#ff4a3d", "ember": "#ff6a3d", "deep": "#8c0d18",
       "dark": "#3a0a0e", "line": "#4d1a1a", "text": "#eddcdc", "dim": "#8c6b6b", "warn": "#ffb020", "empty": "#3a1717",
       "border": "#7d1a1a", "borderHi": "#d32f2f"}
@@ -13,6 +13,10 @@ KT_GLYPHS = {
     "A": [".XXX.", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
     "I": ["XXXXX", "..X..", "..X..", "..X..", "..X..", "..X..", "XXXXX"],
     "T": ["XXXXX", "..X..", "..X..", "..X..", "..X..", "..X..", "..X.."],
+    "C": [".XXX.", "X...X", "X....", "X....", "X....", "X...X", ".XXX."],
+    "L": ["X....", "X....", "X....", "X....", "X....", "X....", "XXXXX"],
+    "U": ["X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
+    "D": ["XXXX.", "X...X", "X...X", "X...X", "X...X", "X...X", "XXXX."],
 }
 KT_ROWS = ["#ff5a4a", "#ff3b30", "#f0262b", "#d81e28", "#b8141f", "#9a0f1a", "#7c0b15"]
 KT_SHADOW = "#2e070b"
@@ -21,7 +25,7 @@ F = "cascadia"
 
 def _logo(x0, y0, px):
     cells, shadow = [], []
-    for li, ch in enumerate("KAIT"):
+    for li, ch in enumerate("CLAUDIA"):
         g = KT_GLYPHS[ch]
         for y in range(7):
             for x in range(5):
@@ -48,7 +52,7 @@ def _tongue(cx, base, w, h, px, rng):
     return "".join(out)
 
 
-def kait_card():
+def claudia_card():
     """Side quest size, the same window as the SyHost card: logo on top, the session under it."""
     W, H = 500, 330
     c = KT
@@ -97,7 +101,7 @@ def kait_card():
     inner.append(f'<g class="odOn">{"".join(fire)}{"".join(embers)}</g>')
 
     # ---- title bar
-    td, _ = text_d(F, "claude — kait · overdrive", 11.5, wx + 80, wy + 20)
+    td, _ = text_d(F, "claude — claudia · overdrive", 11.5, wx + 80, wy + 20)
     inner.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="30" fill="{c["bar"]}"/>'
                  f'<rect x="{wx}" y="{wy + 30}" width="{ww}" height="1" fill="{c["line"]}"/>'
                  + "".join(f'<circle cx="{wx + 20 + i * 17}" cy="{wy + 15}" r="5.5" fill="{col}"/>' for i, col in enumerate([c["red"], c["dim"], c["dark"]]))
@@ -107,9 +111,9 @@ def kait_card():
                  f'<path d="{sq}" fill="{c["bg"]}"/></g>')
 
     # ---- the pixel logo, glowing, with a flicker (where SyHost has its block letters)
-    pxl = 10
-    lw = 27 * pxl
-    lx, ly = wx + (ww - lw) / 2, 52
+    pxl = 8
+    lw = 48 * pxl
+    lx, ly = wx + (ww - lw) / 2, 58
     sh, body, glow = _logo(lx, ly, pxl)
     inner.append(f'<g class="pop" style="animation-delay:.3s"><g class="flick">'
                  f'<g class="glowP" filter="url(#ktglow)" fill="{c["red"]}">{glow}</g>'
@@ -123,9 +127,9 @@ def kait_card():
     py = 162
     inner.append(f'<rect class="pbox" x="{x0 - 6}" y="{py - 20}" width="{ww - 28}" height="30" rx="6" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1.6"/>')
     p1, p1w = text_d(F, ">", 13, x0 + 4, py)
-    p2, p2w = text_d(F, " /kait overdrive", 13, x0 + 4 + p1w, py)
+    p2, p2w = text_d(F, " /claudia overdrive", 13, x0 + 4 + p1w, py)
     inner.append(f'<path d="{p1}" fill="{c["dim"]}"/><path d="{p2}" fill="{c["text"]}"/>'
-                 f'<rect class="type" style="animation-delay:.6s;animation-duration:1s;animation-timing-function:steps(16)" x="{fmt(x0 + 3 + p1w)}" y="{py - 14}" width="{fmt(p2w + 4)}" height="19" fill="{c["bg"]}"/>'
+                 f'<rect class="type" style="animation-delay:.6s;animation-duration:1s;animation-timing-function:steps(19)" x="{fmt(x0 + 3 + p1w)}" y="{py - 14}" width="{fmt(p2w + 4)}" height="19" fill="{c["bg"]}"/>'
                  f'<rect class="caret" x="{fmt(x0 + 7 + p1w + p2w)}" y="{py - 13}" width="8" height="16" fill="{c["red"]}"/>')
     od, odw = text_d(F, "● OVERDRIVE", 11.5, 0, 0)
     inner.append(f'<g class="odOn"><g transform="translate({fmt(wx + ww - odw - 30)} {py - 1})">'
@@ -133,7 +137,7 @@ def kait_card():
                  f'<path d="{od}" fill="{c["hot"]}" class="blinkO"/></g></g>')
     # the two accounts, both filling at once
     cells = 14
-    rows = [("ULTRA", "heavy · main loop", 87, 2.0, 3.4), ("PRO", "light · kait:hafif", 52, 2.15, 2.6)]
+    rows = [("ULTRA", "heavy · main loop", 87, 2.0, 3.4), ("PRO", "light · claudia:light", 52, 2.15, 2.6)]
     for i, (name, role, pct, delay, dur) in enumerate(rows):
         y = 196 + i * 22
         ld, _ = text_d(F, "└", 12, x0 + 2, y)
@@ -181,7 +185,7 @@ def kait_card():
            f".pbox{{animation:pbox 2.4s ease-in-out infinite}}@keyframes pbox{{0%,100%{{stroke:{c['border']}}}50%{{stroke:{c['borderHi']}}}}}"
            ".glowP{animation:glowP 1.8s ease-in-out infinite}@keyframes glowP{0%,100%{opacity:.45}50%{opacity:.95}}"
            ".flick{animation:flick 5s steps(1) infinite}@keyframes flick{0%,91%,93%,95%,100%{opacity:1}92%,94%{opacity:.55}}"
-           ".sweepK{animation:sweepK 4s ease-in-out 1.4s infinite}@keyframes sweepK{0%{transform:translateX(0)}50%,100%{transform:translateX(420px)}}"
+           ".sweepK{animation:sweepK 4s ease-in-out 1.4s infinite}@keyframes sweepK{0%{transform:translateX(0)}50%,100%{transform:translateX(470px)}}"
            f".tagsel{{animation:tagsel 2.4s steps(1) infinite both}}@keyframes tagsel{{0%,49%{{stroke:{c['red']};fill:#2a1012}}50%,100%{{stroke:{c['line']};fill:{c['bar']}}}}}"
            ".nudgeT{animation:nudgeT 1.6s ease-in-out infinite}@keyframes nudgeT{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}")
-    return svg_doc(W, H, "".join(b), css=css, title="kait project card")
+    return svg_doc(W, H, "".join(b), css=css, title="claudia project card")

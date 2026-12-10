@@ -7,7 +7,7 @@ import os
 
 from common import ASSETS, LINKS, REPO, RED, WHITE, button
 from panels import hero, rekaixen, trailer
-from kaitcard import kait_card
+from claudiacard import claudia_card
 from rkcard import rekaixen_card
 from sections import arsenal, footer, player_card, project_card, section_header
 
@@ -26,7 +26,7 @@ LAYOUT = [
     ("img", "h03.svg", lambda: section_header("03", "PROJECTS", "作品", 33), None, "03 Projects", "100%"),
     ("img", "card-rekaixen.svg", rekaixen_card, LINKS["site"], "Re:Kaixen, main quest: a Discord bot with a web dashboard. Rule your server in style. Moderation, leveling, tickets, giveaways, gacha and an AI assistant", "100%"),
     ("row", [("card-syhost.svg", lambda: project_card("syhost"), "https://github.com/sykait/SyHost", "SyHost project card"),
-             ("card-kait.svg", kait_card, "https://github.com/sykait/kaitisclauding", "kait: two Claude subscriptions in one Claude Code session, switches accounts by itself. Install: /plugin marketplace add sykait/kaitisclauding")], "49%"),
+             ("card-claudia.svg", claudia_card, "https://github.com/sykait/kaitisclauding", "Claudia: two Claude subscriptions in one Claude Code session, switches accounts by itself. Install: /plugin marketplace add sykait/kaitisclauding")], "49%"),
     ("live", "live-projects.svg", None, "https://github.com/sykait?tab=repositories", "More projects, updated automatically from GitHub", "100%"),
     ("img", "h04.svg", lambda: section_header("04", "ARSENAL", "武器", 44), None, "04 Arsenal", "100%"),
     ("img", "arsenal.svg", arsenal, None, "Arsenal. Animation: Blender, Roblox animation, custom rigs, weapon animations, camera work, framing. Code with AI: JavaScript, Node.js, discord.js, SQLite, OpenAI API, HTML/CSS, PowerShell, Batch", "100%"),
